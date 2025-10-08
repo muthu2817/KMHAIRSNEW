@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #ededed;
+  }
+}
+
+html{
+  scroll-behavior: smooth;
+}
+body {
+  color: var(--background);
+  background: #ffffff;
+  margin: 0;
+  display: flex; /* Ensures body fills the viewport */
+  justify-content: center; /* Horizontally centers the content */
+  align-items: center; /* Vertically centers the content */
+  /* min-height: 100vh;  */
+}
+
+.container {
+  width: 100%;
+  max-width: 1800px; /* Set a max-width to limit the content's width */
+}
+
+.root {
+  display: grid;
+  gap: 15px;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive Layout */
+@media (min-width: 992px) {
+  .row {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .row {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
