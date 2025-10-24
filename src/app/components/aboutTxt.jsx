@@ -27,7 +27,7 @@ const AboutComponent = () => {
             {
                 opacity: 1, y: 0, duration: 1, scrollTrigger: {
                     trigger: aboutDivRef.current,
-                    start: 'top 50%',
+                    start: 'top 80%',
                 }
             })
     }, { scope: aboutDivRef }

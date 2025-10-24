@@ -37,7 +37,7 @@ const Blog = () => {
     <section ref={blogRef} className="py-16 opacity-0 bg-stone-50">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <h3 className="bg-gradient-to-r from-[#C5A14E] via-[#D2A637] to-[#C5A14E] bg-clip-text text-transparent font-bold md:text-5xl text-3xl text-center">
+        <h3 className="bg-gradient-to-r from-[#c2850a] via-[#D2A637] to-[#c2850a] bg-clip-text text-transparent font-bold md:text-5xl text-3xl text-center">
           Read Our Latest Insights
         </h3>
         <p className="text-center text-stone-600 mt-4 max-w-2xl mx-auto">

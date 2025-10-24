@@ -47,7 +47,7 @@ const CEOComponent = () => {
           so our clients enjoy peace of mind with every purchase, knowing they’re
           partnering with a team that values integrity as much as they do.
         </p>
-        <h4 className="text-lg md:text-2xl font-semibold text-[#C5A14E]">Eknathkannan Muthumohandoss</h4>
+        <h4 className="text-lg md:text-2xl font-semibold text-[#c2850a]">Eknathkannan Muthumohandoss</h4>
         <p className="text-gray-600">Sole Proprietor | KmhairInternational</p>
       </div>
     </section>

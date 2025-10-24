@@ -80,7 +80,7 @@ const Footer = () => {
       {/* Copyright */}
       <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
         <FaRegCopyright />
-        <span className="tracking-wide">2024 KM Hair International</span>
+        <span className="tracking-wide">2025 KM Hair International</span>
       </div>
     </div>
   </div>

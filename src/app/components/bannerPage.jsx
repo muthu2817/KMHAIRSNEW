@@ -61,7 +61,7 @@ function App() {
       <div className="flex flex-col-reverse md:flex-row items-center justify-between max-w-7xl mx-auto gap-8 md:gap-24 py-6 md:py-10 px-4 md:px-12">
         {/* Text & Buttons */}
         <div className="flex flex-col justify-center space-y-4 md:space-y-7 text-center md:text-left max-w-xl">
-          <p className="text-white md:text-lg ip:text-sm  bg-gradient-to-r from-[#C5A14E] via-[#D2A637] to-[#C5A14E] rounded-full md:px-6 md:py-3 ip:px-3 ip:py-2 ip:font-[500] w-fit mb-2 mx-auto md:mx-0">
+          <p className="text-white md:text-lg ip:text-sm  bg-gradient-to-r from-[#c2850a] via-[#D2A637] to-[#c2850a] rounded-full md:px-6 md:py-3 ip:px-3 ip:py-2 ip:font-[500] w-fit mb-2 mx-auto md:mx-0">
             Licensed Temple Hair Collector
           </p>
           <h1 className="text-2xl md:text-5xl font-[500] text-gray-900 leading-tight">

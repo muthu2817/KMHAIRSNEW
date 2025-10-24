@@ -21,7 +21,7 @@ const products = [
   {
     id: 3,
     name: "Lace Closures",
-    image: '/Img3.jpg',
+    image: '/laceClosures.webp',
     description: "Luxury honey blonde waves",
   },
   {

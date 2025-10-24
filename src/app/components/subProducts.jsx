@@ -1,13 +1,12 @@
 'use client';
 import { DetailDescription } from "../Data/CategoryData";
-import { useState } from "react";
-import { HiBadgeCheck } from "react-icons/hi";
+import { useState, useRef, useEffect } from "react";
+import { HiBadgeCheck, HiOutlineMail, HiOutlineChatAlt2 } from "react-icons/hi";
+import { gsap } from "gsap";
 
 const Productsub = ({ props }) => {
-  // Find product by ProductName instead of id
   const product = DetailDescription.find(sub => sub.ProductName === props);
 
-  // Handle missing product gracefully
   if (!product) {
     return (
       <div className="mt-20 text-center text-red-500 text-xl font-semibold">
@@ -17,6 +16,43 @@ const Productsub = ({ props }) => {
   }
 
   const [Img, setImg] = useState(product.images[0]);
+  const [showEnquiry, setShowEnquiry] = useState(false);
+  const enquiryRef = useRef(null);
+
+
+  // GSAP animation for popup
+  useEffect(() => {
+    if (showEnquiry) {
+      gsap.fromTo(
+        enquiryRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
+      );
+    }
+  }, [showEnquiry]);
+
+
+
+    useEffect(() => {
+    // Handler for clicks
+    function handleClickOutside(event) {
+      // Only close if showEnquiry is true and the click is outside
+      if (
+        showEnquiry &&
+        enquiryRef.current &&
+        !enquiryRef.current.contains(event.target)
+      ) {
+        setShowEnquiry(false);
+      }
+    }
+    // Listen on mousedown so it triggers before focus events
+    document.addEventListener("mousedown", handleClickOutside);
+
+    // Cleanup
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showEnquiry]);
 
   return (
     <div className="mt-20 bg-[#f5f5f5] text-black px-4 sm:px-8 md:px-16 lg:px-24 py-20">
@@ -34,9 +70,6 @@ const Productsub = ({ props }) => {
               alt={product.ProductName}
               className="w-full max-w-[550px] h-[370px] rounded-2xl shadow-2xl object-cover border border-[#C5A14E]"
             />
-            <span className="absolute -top-4 -left-4 bg-gradient-to-r from-yellow-400 to-red-500 text-xs font-bold uppercase px-3 py-1 rounded-full shadow-md">
-              Featured
-            </span>
           </div>
 
           {/* Thumbnails */}
@@ -47,7 +80,7 @@ const Productsub = ({ props }) => {
                 src={image}
                 alt={`Thumbnail ${idx}`}
                 onClick={() => setImg(image)}
-                className={`w-24 h-24 rounded-xl object-cover cursor-pointer border-2 duration-300 shadow-md hover:scale-105 ${
+                className={`w-14 h-14 rounded-xl object-cover cursor-pointer border-2 duration-300 shadow-md hover:scale-105 ${
                   Img === image
                     ? "border-yellow-400 ring-2 ring-yellow-400"
                     : "border-transparent hover:border-gray-500"
@@ -58,23 +91,19 @@ const Productsub = ({ props }) => {
         </div>
 
         {/* Right - Content */}
-        <div className="flex-1 space-y-10">
+        <div className="flex-1 space-y-10 relative">
           {/* Title & Description */}
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-black capitalize mb-4">
-              
+              {product.parent}
             </h2>
-            <p className="text-lg leading-relaxed max-w-xl">
-              {product.subText}
-            </p>
+            <p className="text-lg leading-relaxed max-w-xl">{product.subText}</p>
           </div>
 
           {/* Bullet Points */}
           <div>
-            <h3 className="text-2xl font-semibold  mb-4">
-              Why Choose This?
-            </h3>
-            <ul className="space-y-4 text-lg ">
+            <h3 className="text-2xl font-semibold mb-4">Why Choose This?</h3>
+            <ul className="space-y-4 text-lg">
               {product.description.map((desc, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <HiBadgeCheck className="text-green-400 text-2xl mt-1" />
@@ -86,7 +115,7 @@ const Productsub = ({ props }) => {
 
           {/* Sizes */}
           <div>
-            <h3 className="text-2xl font-semibold  mb-4 capitalize">
+            <h3 className="text-2xl font-semibold mb-4 capitalize">
               Available Sizes
             </h3>
             <div className="flex gap-4 flex-wrap">
@@ -131,6 +160,39 @@ const Productsub = ({ props }) => {
               )}
             </div>
           </div>
+
+          {/* Enquiry Button */}
+          <div className="mt-12 flex justify-center lg:justify-start">
+            <button
+              onClick={() => setShowEnquiry(!showEnquiry)}
+              className="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black font-semibold py-3 px-8 rounded-full shadow-lg hover:scale-105 transition-transform duration-300"
+            >
+              Enquire Now
+            </button>
+          </div>
+
+          {/* Enquiry Popup */}
+          {showEnquiry && (
+            <div
+              ref={enquiryRef} 
+              className="absolute bottom-[-80px] left-1/2 lg:left-0 transform -translate-x-1/2 lg:translate-x-0 bg-white shadow-xl rounded-xl p-4 flex gap-6 items-center border border-gray-300"
+            >
+              <a
+                href={`https://wa.me/918667842474?text=Hello! I'm interested in your product - *${product.parent}*%0A%0APlease share more details. Thank you.%0A%0AName - %0ACompany Name - %0APhone - %0AEmail - `}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-green-600 font-medium hover:scale-110 transition-transform"
+              >
+                <HiOutlineChatAlt2 className="text-2xl" /> WhatsApp
+              </a>
+              <a
+                href="mailto:info@yourdomain.com"
+                className="flex items-center gap-2 text-blue-600 font-medium hover:scale-110 transition-transform"
+              >
+                <HiOutlineMail className="text-2xl" /> Email
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>

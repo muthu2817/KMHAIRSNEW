@@ -14,7 +14,7 @@ const InstaDiv = () => {
     <>
     <div className='flex flex-col items-center justify-center  md:w-full ip:w-[90%] rounded-sm md:my-[100px]'>
       <div className='py-4'>
-      <h4 className='bg-gradient-to-r from-[#C5A14E] via-[#D2A637] to-[#C5A14E] bg-clip-text text-transparent font-[600] text-2xl'>Instagram Feed</h4>
+      <h4 className='bg-gradient-to-r from-[#c2850a] via-[#D2A637] to-[#c2850a] bg-clip-text text-transparent font-[600] text-2xl'>Instagram Feed</h4>
       <p className='text-black text-lg py-2'>Check Out Our Posts</p>
       </div>
       {/* Fallback content for SEO */}

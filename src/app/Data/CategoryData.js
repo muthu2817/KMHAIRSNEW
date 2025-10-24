@@ -16,9 +16,9 @@ export const DetailDescription = [
     },
     {
         id:12,
-        parent:'Wefted Bundles ( Machine Wefted Hair Bundles)',
+        parent:'Wefted Bundles',
         ProductName:'WeftedBundles',
-        images:['/Img1.jpg','/Img2.jpg','/Img3.jpg'],
+        images:['/Img1.jpg','/WeftedCurly_1.webp','/WeftedCurly_2.webp','/WeftedCurly_3.webp'],
         subText: 'Double Drawn Bulk Hair is ideal for those who prefer fuller ends and uniform length. This 100% raw, natural black hair offers high volume and premium thickness from top to tip.',
     description: [
       'Double drawn ensures even length throughout the bundle for a voluminous look.',
